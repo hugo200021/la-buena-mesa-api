@@ -1,58 +1,409 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍽️ La Buena Mesa API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST desarrollada con Laravel para la gestión de elementos de un menú.
 
-## About Laravel
+## ⚙️ Requisitos Previos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Antes de instalar el proyecto, asegúrate de tener:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **PHP >= 8.2**
+* **Composer >= 2.0**
+* **Laravel Herd** o un servidor local como XAMPP / `php artisan serve`
+* **MySQL o SQLite**
+* **Git**
+* Un cliente HTTP como **Thunder Client, Postman o Insomnia**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Instrucciones de Instalación
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clonar el repositorio
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/hugo200021/la-buena-mesa-api.git
+cd la-buena-mesa-api
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Instalar las dependencias
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configurar el archivo `.env`
 
-## Code of Conduct
+Copia el archivo `.env.example`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+Genera la clave de la aplicación:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+### 4. Configurar la base de datos
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Para utilizar SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Para utilizar MySQL:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=la_buena_mesa_api
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Asegúrate de que la base de datos exista antes de ejecutar las migraciones.
+
+### 5. Ejecutar migraciones y datos de prueba
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+### 6. Ejecutar la aplicación
+
+#### Laravel Herd
+
+Si utilizas Laravel Herd, el proyecto estará disponible en:
+
+```text
+http://la-buena-mesa-api.test
+```
+
+#### Laravel Artisan
+
+También puedes ejecutar:
+
+```bash
+php artisan serve
+```
+
+La API estará disponible en:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## 📖 Documentación de Endpoints
+
+Todos los endpoints de la API utilizan el prefijo `/api`.
+
+| Método      | Endpoint                              | Descripción                                      | Body |
+| ----------- | ------------------------------------- | ------------------------------------------------ | ---- |
+| GET         | `/api/menu-items`                     | Obtiene la lista paginada de elementos del menú. | No   |
+| GET         | `/api/menu-items/{id}`                | Obtiene un elemento específico por su ID.        | No   |
+| POST        | `/api/menu-items`                     | Crea un nuevo elemento del menú.                 | Sí   |
+| PUT / PATCH | `/api/menu-items/{id}`                | Actualiza un elemento existente.                 | Sí   |
+| DELETE      | `/api/menu-items/{id}`                | Elimina un elemento del menú.                    | No   |
+| GET         | `/api/menu-items/category/{category}` | Filtra elementos por categoría.                  | No   |
+
+---
+
+## 🧪 Ejemplos de Uso de la API
+
+### 1. Listar elementos del menú
+
+**GET**
+
+```text
+/api/menu-items
+```
+
+Ejemplo:
+
+```text
+http://la-buena-mesa-api.test/api/menu-items
+```
+
+**Respuesta `200 OK`:**
+
+```json
+{
+    "data": [
+        {
+            "id": 1,
+            "name": "Pizza Margherita",
+            "description": "Salsa de tomate, mozzarella fresca y albahaca.",
+            "price": 12.5,
+            "category": "Platos Fuertes",
+            "is_available": true,
+            "created_at": "2026-08-15T02:51:17+00:00",
+            "updated_at": "2026-08-15T02:51:17+00:00"
+        },
+        {
+            "id": 2,
+            "name": "Hamburguesa Clásica",
+            "description": "Carne de res, queso cheddar, lechuga y tomate.",
+            "price": 8.99,
+            "category": "Platos Fuertes",
+            "is_available": true,
+            "created_at": "2026-08-15T02:51:17+00:00",
+            "updated_at": "2026-08-15T02:51:17+00:00"
+        }
+    ]
+}
+```
+
+---
+
+### 2. Obtener un elemento por ID
+
+**GET**
+
+```text
+/api/menu-items/{id}
+```
+
+Ejemplo:
+
+```text
+http://la-buena-mesa-api.test/api/menu-items/1
+```
+
+**Respuesta `200 OK`:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "name": "Pizza Margherita",
+        "description": "Salsa de tomate, mozzarella fresca y albahaca.",
+        "price": 12.5,
+        "category": "Platos Fuertes",
+        "is_available": true,
+        "created_at": "2026-08-15T02:51:17+00:00",
+        "updated_at": "2026-08-15T02:51:17+00:00"
+    }
+}
+```
+
+---
+
+### 3. Crear un elemento
+
+**POST**
+
+```text
+/api/menu-items
+```
+
+**Headers:**
+
+```text
+Content-Type: application/json
+```
+
+**Body:**
+
+```json
+{
+    "name": "Tacos al Pastor",
+    "description": "Tortillas de maíz con carne marinada, piña, cilantro y cebolla.",
+    "price": 6.50,
+    "category": "Platos Fuertes",
+    "is_available": true
+}
+```
+
+**Respuesta `201 Created`:**
+
+```json
+{
+    "data": {
+        "id": 4,
+        "name": "Tacos al Pastor",
+        "description": "Tortillas de maíz con carne marinada, piña, cilantro y cebolla.",
+        "price": 6.5,
+        "category": "Platos Fuertes",
+        "is_available": true
+    }
+}
+```
+
+---
+
+### 4. Actualizar un elemento
+
+**PUT**
+
+```text
+/api/menu-items/{id}
+```
+
+Ejemplo:
+
+```text
+http://la-buena-mesa-api.test/api/menu-items/1
+```
+
+**Headers:**
+
+```text
+Content-Type: application/json
+```
+
+**Body:**
+
+```json
+{
+    "name": "Pizza Margherita Gourmet",
+    "description": "Salsa de tomate San Marzano, mozzarella fior di latte y albahaca fresca.",
+    "price": 14.00,
+    "category": "Platos Fuertes",
+    "is_available": true
+}
+```
+
+**Respuesta `200 OK`:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "name": "Pizza Margherita Gourmet",
+        "description": "Salsa de tomate San Marzano, mozzarella fior di latte y albahaca fresca.",
+        "price": 14,
+        "category": "Platos Fuertes",
+        "is_available": true
+    }
+}
+```
+
+---
+
+### 5. Eliminar un elemento
+
+**DELETE**
+
+```text
+/api/menu-items/{id}
+```
+
+Ejemplo:
+
+```text
+http://la-buena-mesa-api.test/api/menu-items/1
+```
+
+**Respuesta `200 OK`:**
+
+```json
+{
+    "message": "Elemento del menú eliminado correctamente."
+}
+```
+
+---
+
+### 6. Filtrar por categoría
+
+**GET**
+
+```text
+/api/menu-items/category/{category}
+```
+
+Ejemplo:
+
+```text
+http://la-buena-mesa-api.test/api/menu-items/category/Bebidas
+```
+
+**Respuesta `200 OK`:**
+
+```json
+{
+    "data": [
+        {
+            "id": 3,
+            "name": "Limonada Natural",
+            "description": "Bebida refrescante con limón recién exprimido.",
+            "price": 2.5,
+            "category": "Bebidas",
+            "is_available": true,
+            "created_at": "2026-08-15T02:51:17+00:00",
+            "updated_at": "2026-08-15T02:51:17+00:00"
+        }
+    ]
+}
+```
+
+---
+
+## 📁 Estructura del Proyecto
+
+```text
+la-buena-mesa-api/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   └── MenuItemController.php
+│   │   └── Resources/
+│   │       └── MenuItemResource.php
+│   └── Models/
+│       └── MenuItem.php
+│
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+│       └── DatabaseSeeder.php
+│
+├── routes/
+│   ├── api.php
+│   └── web.php
+│
+├── config/
+├── public/
+├── resources/
+├── storage/
+├── tests/
+├── .env.example
+├── artisan
+├── composer.json
+└── README.md
+```
+
+### Descripción de las principales carpetas
+
+* **`app/Models`**: contiene los modelos Eloquent utilizados para interactuar con la base de datos.
+* **`app/Http/Controllers`**: contiene la lógica de los endpoints de la API.
+* **`app/Http/Resources`**: permite estructurar las respuestas JSON de la API.
+* **`database/migrations`**: contiene las migraciones de la base de datos.
+* **`database/seeders`**: contiene los datos iniciales o de prueba.
+* **`routes/api.php`**: contiene las rutas de la API REST.
+* **`tests`**: contiene las pruebas automatizadas del proyecto.
+* **`.env`**: contiene la configuración del entorno y de la base de datos.
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+* **Framework:** Laravel 11
+* **Lenguaje:** PHP 8.2+
+* **Servidor local:** Laravel Herd
+* **Base de datos:** MySQL / SQLite
+* **ORM:** Eloquent
+* **Cliente HTTP:** Thunder Client / Postman / Insomnia
+* **Control de versiones:** Git y GitHub
+
+---
+
+## 👨‍💻 Autor
+
+Desarrollado por **hugo200021**.
+
+Repositorio:
+
+https://github.com/hugo200021/la-buena-mesa-api
